@@ -137,7 +137,7 @@ int main(void)
             WQFixIPCCResult *emptyRes = WQFixIPCCExecute(@"  ", @"", cfg);
             check(!emptyRes.success && emptyRes.noOp, @"both empty is no-op");
             check([fm fileExistsAtPath:defaultSrc], @"no-op did not move Default.bundle");
-            check([[read_link([bundleLinks stringByAppendingPathComponent:@"CarrierDefault.bundle"])] isEqualToString:@"/old/default"],
+            check([read_link([bundleLinks stringByAppendingPathComponent:@"CarrierDefault.bundle"]) isEqualToString:@"/old/default"],
                   @"no-op did not touch symlinks");
 
             // 3. Invalid input -> error, no changes
@@ -151,25 +151,25 @@ int main(void)
             check(![fm fileExistsAtPath:defaultSrc], @"Default.bundle moved out of root");
             check([fm fileExistsAtPath:[root stringByAppendingPathComponent:@"Carrier/Default.bundle/Info.plist"]],
                   @"Default.bundle present in Carrier/");
-            check([[read_link([bundleLinks stringByAppendingPathComponent:@"CarrierDefault.bundle"])]
+            check([read_link([bundleLinks stringByAppendingPathComponent:@"CarrierDefault.bundle"])
                    isEqualToString:cfg.defaultBundleSymlinkTarget], @"B2 CarrierDefault.bundle target");
-            check([[read_link([bundleLinks stringByAppendingPathComponent:@"Carrier1Bundle.bundle"])]
+            check([read_link([bundleLinks stringByAppendingPathComponent:@"Carrier1Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45202"]], @"B3 Carrier1Bundle.bundle -> 45202");
-            check([[read_link([bundleLinks stringByAppendingPathComponent:@"Operator1Bundle.bundle"])]
+            check([read_link([bundleLinks stringByAppendingPathComponent:@"Operator1Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45202"]], @"B3 Operator1Bundle.bundle -> 45202");
-            check([[read_link([bundleLinks stringByAppendingPathComponent:@"Carrier2Bundle.bundle"])]
+            check([read_link([bundleLinks stringByAppendingPathComponent:@"Carrier2Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45204"]], @"B4 Carrier2Bundle.bundle -> 45204");
-            check([[read_link([bundleLinks stringByAppendingPathComponent:@"Operator2Bundle.bundle"])]
+            check([read_link([bundleLinks stringByAppendingPathComponent:@"Operator2Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45204"]], @"B4 Operator2Bundle.bundle -> 45204");
             NSString *expectedOv1 = [overlay stringByAppendingPathComponent:@"device+45202+a.plist"];
             NSString *expectedOv2 = [overlay stringByAppendingPathComponent:@"device+45204+v.plist"];
-            check([[read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_1.plist"])] isEqualToString:expectedOv1],
+            check([read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_1.plist"]) isEqualToString:expectedOv1],
                   @"B5 com.apple.carrier_1.plist -> first matching plist");
-            check([[read_link([preferences stringByAppendingPathComponent:@"com.apple.operator_1.plist"])] isEqualToString:expectedOv1],
+            check([read_link([preferences stringByAppendingPathComponent:@"com.apple.operator_1.plist"]) isEqualToString:expectedOv1],
                   @"B5 com.apple.operator_1.plist -> first matching plist");
-            check([[read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_2.plist"])] isEqualToString:expectedOv2],
+            check([read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_2.plist"]) isEqualToString:expectedOv2],
                   @"B6 com.apple.carrier_2.plist");
-            check([[read_link([preferences stringByAppendingPathComponent:@"com.apple.operator_2.plist"])] isEqualToString:expectedOv2],
+            check([read_link([preferences stringByAppendingPathComponent:@"com.apple.operator_2.plist"]) isEqualToString:expectedOv2],
                   @"B6 com.apple.operator_2.plist");
             check(get_mode(bundleLinks) == 0555, @"B7 BundleLinks write removed (0755 -> 0555)");
             check(get_mode(preferences) == 0550, @"B7 Preferences write removed, rx preserved (0750 -> 0550)");
@@ -179,13 +179,13 @@ int main(void)
             // 5. Re-run after directories are write-locked: SIM 1 = mobi, SIM 2 = empty (untouched!)
             WQFixIPCCResult *res2 = WQFixIPCCExecute(@"mobi", @"", cfg);
             check(res2.success, @"re-run on locked folders succeeds");
-            check([[read_link([bundleLinks stringByAppendingPathComponent:@"Carrier1Bundle.bundle"])]
+            check([read_link([bundleLinks stringByAppendingPathComponent:@"Carrier1Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45201"]], @"SIM 1 updated to 45201");
-            check([[read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_1.plist"])]
+            check([read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_1.plist"])
                    isEqualToString:[overlay stringByAppendingPathComponent:@"device+45201+m.plist"]], @"SIM 1 plist updated to 45201");
-            check([[read_link([bundleLinks stringByAppendingPathComponent:@"Carrier2Bundle.bundle"])]
+            check([read_link([bundleLinks stringByAppendingPathComponent:@"Carrier2Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45204"]], @"empty SIM 2 left untouched (bundle)");
-            check([[read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_2.plist"])]
+            check([read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_2.plist"])
                    isEqualToString:expectedOv2], @"empty SIM 2 left untouched (plist)");
             check(get_mode(bundleLinks) == 0555, @"BundleLinks remains 0555 after re-run");
             check(get_mode(preferences) == 0550, @"Preferences remains 0550 after re-run");
@@ -197,11 +197,11 @@ int main(void)
             WQFixIPCCResult *failRes = WQFixIPCCExecute(@"vina", @"mobi", cfg);
             wq_fix_ipcc_test_hook = nil;
             check(!failRes.success && failRes.rolledBack, @"injected failure triggers rollback");
-            check([[read_link([bundleLinks stringByAppendingPathComponent:@"Carrier1Bundle.bundle"])]
+            check([read_link([bundleLinks stringByAppendingPathComponent:@"Carrier1Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45201"]], @"rollback restored SIM 1 bundle");
-            check([[read_link([bundleLinks stringByAppendingPathComponent:@"Carrier2Bundle.bundle"])]
+            check([read_link([bundleLinks stringByAppendingPathComponent:@"Carrier2Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45204"]], @"rollback restored SIM 2 bundle");
-            check([[read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_1.plist"])]
+            check([read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_1.plist"])
                    isEqualToString:[overlay stringByAppendingPathComponent:@"device+45201+m.plist"]], @"rollback restored carrier_1.plist");
             check(get_mode(bundleLinks) == 0555, @"rollback restored BundleLinks 0555");
             check(get_mode(preferences) == 0550, @"rollback restored Preferences 0550");
@@ -211,7 +211,7 @@ int main(void)
             check(WQFixIPCCRestoreBackup(res1.backupPath, cfg, &restoreErr), @"restore backup succeeds");
             check([fm fileExistsAtPath:[defaultSrc stringByAppendingPathComponent:@"Info.plist"]], @"restore moved Default.bundle back");
             check(![fm fileExistsAtPath:[root stringByAppendingPathComponent:@"Carrier"]], @"restore removed created Carrier dir");
-            check([[read_link([bundleLinks stringByAppendingPathComponent:@"CarrierDefault.bundle"])] isEqualToString:@"/old/default"],
+            check([read_link([bundleLinks stringByAppendingPathComponent:@"CarrierDefault.bundle"]) isEqualToString:@"/old/default"],
                   @"restore put back old CarrierDefault.bundle");
             check(get_mode(bundleLinks) == 0755, @"restore put back BundleLinks 0755");
             check(get_mode(preferences) == 0750, @"restore put back Preferences 0750");

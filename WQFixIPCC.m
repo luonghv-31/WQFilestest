@@ -440,9 +440,9 @@ static NSString *wq_ipcc_find_overlay_plist(NSString *overlayDir, NSString *mccM
 
 @interface WQFixIPCCPlannedLink : NSObject
 @property (nonatomic, copy) NSString *path;
-@property (nonatomic, copy) NSString *newTarget;
+@property (nonatomic, copy) NSString *targetPath;
 @property (nonatomic, assign) BOOL existed;
-@property (nonatomic, copy, nullable) NSString *oldTarget;
+@property (nonatomic, copy) NSString *oldTarget;
 @property (nonatomic, assign) BOOL applied;
 @property (nonatomic, copy) NSString *stageTag;
 @end
@@ -562,7 +562,7 @@ static BOOL wq_ipcc_write_backup(NSString *backupRoot,
             @"path": link.path,
             @"existed": @(link.existed),
             @"oldTarget": link.oldTarget ?: @"",
-            @"newTarget": link.newTarget,
+            @"newTarget": link.targetPath,
         }];
     }
     NSDictionary *snapshot = @{
@@ -840,7 +840,7 @@ WQFixIPCCResult *WQFixIPCCExecute(NSString *sim1Input, NSString *sim2Input, WQFi
     void (^planLink)(NSString *, NSString *, NSString *) = ^(NSString *path, NSString *target, NSString *stageTag) {
         WQFixIPCCPlannedLink *item = [WQFixIPCCPlannedLink new];
         item.path = path;
-        item.newTarget = target;
+        item.targetPath = target;
         item.stageTag = stageTag;
         [plannedLinks addObject:item];
     };
@@ -924,7 +924,7 @@ WQFixIPCCResult *WQFixIPCCExecute(NSString *sim1Input, NSString *sim2Input, WQFi
     BOOL createdCarrierDir = NO;
     BOOL movedDefault = NO;
     NSMutableArray<WQFixIPCCPlannedLink *> *appliedLinks = [NSMutableArray new];
-    NSString *stepError = nil;
+    __block NSString *stepError = nil;
 
     BOOL (^runStep)(BOOL (^block)(NSString **)) = ^BOOL(BOOL (^block)(NSString **)) {
         NSString *err = nil;
@@ -973,7 +973,7 @@ WQFixIPCCResult *WQFixIPCCExecute(NSString *sim1Input, NSString *sim2Input, WQFi
         ok = runStep(^BOOL(NSString **err) {
             WQ_IPCC_HOOK(link.stageTag);
             BOOL unlinkedOld = NO;
-            BOOL replaced = wq_ipcc_replace_symlink(link.path, link.newTarget, &unlinkedOld, err);
+            BOOL replaced = wq_ipcc_replace_symlink(link.path, link.targetPath, &unlinkedOld, err);
             if (replaced || unlinkedOld) {
                 // Record even if symlinkat failed after unlinkat so rollback restores oldTarget.
                 [appliedLinks addObject:link];
@@ -1013,8 +1013,8 @@ WQFixIPCCResult *WQFixIPCCExecute(NSString *sim1Input, NSString *sim2Input, WQFi
                 return NO;
             }
             for (WQFixIPCCPlannedLink *link in plannedLinks) {
-                if (!wq_ipcc_verify_symlink(link.path, link.newTarget, err)) return NO;
-                verified[link.path] = link.newTarget;
+                if (!wq_ipcc_verify_symlink(link.path, link.targetPath, err)) return NO;
+                verified[link.path] = link.targetPath;
             }
             struct stat blAfter, prefAfter;
             if (!wq_ipcc_lstat(bundleLinksDir, &blAfter, &ferr) ||
