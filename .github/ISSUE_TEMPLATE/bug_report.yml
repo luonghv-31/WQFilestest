@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in WQ Files doesn't work as it should
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected, and what happened instead. Screenshots help.
+      placeholder: |
+        1. Apps → tap an app → Back Up Data
+        2. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: WQ Files version
+      description: Shown in Settings → About, and in the first line of the Log.
+      placeholder: 0.9.32 (117)
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: iPhone 17 Pro, iOS 27.2.1
+    validations:
+      required: true
+  - type: input
+    id: signing
+    attributes:
+      label: Installed with
+      description: The sideloading tool, and whether WQ Files runs inside LiveContainer.
+      placeholder: SideStore
+    validations:
+      required: true
+  - type: dropdown
+    id: before
+    attributes:
+      label: Did it work in an earlier version?
+      options:
+        - I don't know
+        - "Yes"
+        - "No"
+        - This is the first version I tried
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: In WQ Files, open Log right after the problem, tap Share and paste the text here. Check it for anything you don't want to publish (app names, paths).
+      render: text
