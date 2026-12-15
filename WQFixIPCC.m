@@ -730,7 +730,7 @@ WQFixIPCCResult *WQFixIPCCExecute(NSString *sim1Input, NSString *sim2Input, WQFi
     NSString *rootDir = WQCanonicalVarPath(cfg.carrierBundleRoot);
     NSString *bundleLinksDir = [rootDir stringByAppendingPathComponent:@"BundleLinks"];
     NSString *preferencesDir = [rootDir stringByAppendingPathComponent:@"Library/Preferences"];
-    NSString *overlayDir = [rootDir stringByAppendingPathComponent:@"Library/Overlay"];
+    NSString *overlayDir = [rootDir stringByAppendingPathComponent:@"Overlay"];
     NSString *carrierDir = [rootDir stringByAppendingPathComponent:@"Carrier"];
     NSString *defaultSrc = [rootDir stringByAppendingPathComponent:@"Default.bundle"];
     NSString *defaultDst = [carrierDir stringByAppendingPathComponent:@"Default.bundle"];
