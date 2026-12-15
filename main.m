@@ -106,6 +106,9 @@ static NSString *const kWQReopenOffPref = @"WQReopenLastFolderOff";
 static NSString *const kWQLastFolderPref = @"WQLastFolder";
 static NSString *const kWQUpdateCheckOffPref = @"WQUpdateCheckOff";
 static NSString *const kWQUpdateCheckedPref = @"WQUpdateCheckedAt";
+/////////////////////////
+static void wq_present_fix_ipcc(UIViewController *host);
+
 static BOOL wq_show_item_counts(void)
 {
     return [NSUserDefaults.standardUserDefaults boolForKey:kWQShowItemCountsPref];
@@ -2154,14 +2157,11 @@ static void wq_open_custom_inspector(UIViewController *host, NSString *path, UIV
     NSMutableArray<UIMenuElement *> *menuItems = [NSMutableArray new];
     if (!self.readOnly && !_backupStorage) {
 
-        [menuItems addObject:[UIAction actionWithTitle:WQLocalized(@"Fix IPCC")
+        [menuItems addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"Fix IPCC")
                                         image:[UIImage systemImageNamed:@"antenna.radiowaves.left.and.right"]
                                    identifier:nil
                                       handler:^(UIAction *__unused a) {
-                                 UIViewController *strongSelf = weakSelf;
-                    if (strongSelf) {
-                     wq_present_fix_ipcc(strongSelf);
-                    }}]];
+                                        if (weakSelf) wq_present_fix_ipcc(weakSelf);}]];
         [menuItems addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"New Symlink") image:[UIImage systemImageNamed:@"link"] identifier:nil
                       handler:^(UIAction *__unused a) { [weakSelf promptNewSymlink]; }]];
         [menuItems addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"New Folder") image:[UIImage systemImageNamed:@"folder.badge.plus"] identifier:nil
@@ -5773,21 +5773,7 @@ static void wq_present_fix_ipcc(UIViewController *host)
     [wq_presentation_host(host) presentViewController:alert animated:YES completion:nil];
 }
 
-static UIBarButtonItem *wq_more_bar_button(UIViewController *host)
-{
-    __weak UIViewController *weakHost = host;
-    UIAction *fixIPCC = [UIAction actionWithTitle:WQLocalized(@"Fix IPCC")
-                                            image:[UIImage systemImageNamed:@"antenna.radiowaves.left.and.right"]
-                                       identifier:nil
-                                          handler:^(UIAction *__unused a) {
-        UIViewController *strongHost = weakHost;
-        if (strongHost) wq_present_fix_ipcc(strongHost);
-    }];
-    UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"ellipsis.circle"]
-                                                                menu:[UIMenu menuWithChildren:@[fixIPCC]]];
-    button.accessibilityLabel = WQLocalized(@"More");
-    return button;
-}
+
 
 @interface WQFavoritesViewController : UITableViewController
 @end
