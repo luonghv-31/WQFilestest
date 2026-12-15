@@ -5764,7 +5764,7 @@ static void wq_present_fix_ipcc(UIViewController *host)
     [wq_presentation_host(host) presentViewController:alert animated:YES completion:nil];
 }
 
-static UIBarButtonItem *wq_add_bar_button(UIViewController *host)
+static UIBarButtonItem *wq_more_bar_button(UIViewController *host)
 {
     __weak UIViewController *weakHost = host;
     UIAction *fixIPCC = [UIAction actionWithTitle:WQLocalized(@"Fix IPCC")
@@ -5774,9 +5774,9 @@ static UIBarButtonItem *wq_add_bar_button(UIViewController *host)
         UIViewController *strongHost = weakHost;
         if (strongHost) wq_present_fix_ipcc(strongHost);
     }];
-    UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd
-                                                                              menu:[UIMenu menuWithChildren:@[fixIPCC]]];
-    button.accessibilityLabel = WQLocalized(@"Add");
+    UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"ellipsis.circle"]
+                                                                menu:[UIMenu menuWithChildren:@[fixIPCC]]];
+    button.accessibilityLabel = WQLocalized(@"More");
     return button;
 }
 
@@ -7048,7 +7048,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
                                                            target:self
                                                            action:@selector(openSettings)];
     gear.accessibilityLabel = WQLocalizedNullable(@"Settings");
-    self.navigationItem.rightBarButtonItems = @[gear, wq_recent_bar_button(self), wq_add_bar_button(self)];
+    self.navigationItem.rightBarButtonItems = @[gear, wq_recent_bar_button(self), wq_more_bar_button(self)];
 
     [self buildInterface];
     [self rebuildLocations];
@@ -8791,7 +8791,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     [super viewDidLoad];
     self.navigationController.navigationBar.prefersLargeTitles = YES;
     self.navigationItem.leftBarButtonItem = wq_recent_bar_button(self);
-    self.navigationItem.rightBarButtonItem = wq_add_bar_button(self);
+    self.navigationItem.rightBarButtonItem = wq_more_bar_button(self);
     self.tableView.tableFooterView = [self authorFooter];
     dispatch_async(wq_io(), ^{
         NSString *recovery = wq_recover_interrupted_restore();
@@ -8844,7 +8844,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     [spinner sizeToFit];
     [spinner startAnimating];
     spinner.accessibilityLabel = WQLocalized(@"Checking access…");
-    self.navigationItem.rightBarButtonItems = @[wq_add_bar_button(self), [[UIBarButtonItem alloc] initWithCustomView:spinner]];
+    self.navigationItem.rightBarButtonItems = @[wq_more_bar_button(self), [[UIBarButtonItem alloc] initWithCustomView:spinner]];
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         NSArray<WQHealthCheck *> *checks = wq_health_run(nil);
         dispatch_async(dispatch_get_main_queue(), ^{ [self healthCheckFinished:checks]; });
@@ -8854,7 +8854,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
 - (void)healthCheckFinished:(NSArray<WQHealthCheck *> *)checks
 {
     _checkingAccess = NO;
-    self.navigationItem.rightBarButtonItems = @[wq_add_bar_button(self)];
+    self.navigationItem.rightBarButtonItems = @[wq_more_bar_button(self)];
     [self rebuildLocations];   // App Bundles depends on the result
     [self.tableView reloadData];
     WQHealthState worst = wq_health_worst(checks);
