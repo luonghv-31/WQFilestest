@@ -7043,7 +7043,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
                                                            target:self
                                                            action:@selector(openSettings)];
     gear.accessibilityLabel = WQLocalizedNullable(@"Settings");
-    self.navigationItem.rightBarButtonItems = @[gear, wq_recent_bar_button(self), wq_more_bar_button(self)];
+  //  self.navigationItem.rightBarButtonItems = @[gear, wq_recent_bar_button(self), wq_more_bar_button(self)];
 
     [self buildInterface];
     [self rebuildLocations];
@@ -8786,7 +8786,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     [super viewDidLoad];
     self.navigationController.navigationBar.prefersLargeTitles = YES;
     self.navigationItem.leftBarButtonItem = wq_recent_bar_button(self);
-    self.navigationItem.rightBarButtonItem = wq_more_bar_button(self);
+   // self.navigationItem.rightBarButtonItem = wq_more_bar_button(self);
     self.tableView.tableFooterView = [self authorFooter];
     dispatch_async(wq_io(), ^{
         NSString *recovery = wq_recover_interrupted_restore();
@@ -8849,7 +8849,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
 - (void)healthCheckFinished:(NSArray<WQHealthCheck *> *)checks
 {
     _checkingAccess = NO;
-    self.navigationItem.rightBarButtonItems = @[wq_more_bar_button(self)];
+//    self.navigationItem.rightBarButtonItems = @[wq_more_bar_button(self)];
     [self rebuildLocations];   // App Bundles depends on the result
     [self.tableView reloadData];
     WQHealthState worst = wq_health_worst(checks);
