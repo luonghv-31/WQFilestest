@@ -2153,6 +2153,15 @@ static void wq_open_custom_inspector(UIViewController *host, NSString *path, UIV
     NSString *path = _path;
     NSMutableArray<UIMenuElement *> *menuItems = [NSMutableArray new];
     if (!self.readOnly && !_backupStorage) {
+
+        [menuItems addObject:[UIAction actionWithTitle:WQLocalized(@"Fix IPCC")
+                                        image:[UIImage systemImageNamed:@"antenna.radiowaves.left.and.right"]
+                                   identifier:nil
+                                      handler:^(UIAction *__unused a) {
+                                 UIViewController *strongSelf = weakSelf;
+                    if (strongSelf) {
+                     wq_present_fix_ipcc(strongSelf);
+                    }}]];
         [menuItems addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"New Symlink") image:[UIImage systemImageNamed:@"link"] identifier:nil
                       handler:^(UIAction *__unused a) { [weakSelf promptNewSymlink]; }]];
         [menuItems addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"New Folder") image:[UIImage systemImageNamed:@"folder.badge.plus"] identifier:nil
