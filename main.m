@@ -2161,7 +2161,7 @@ static void wq_open_custom_inspector(UIViewController *host, NSString *path, UIV
                                         image:[UIImage systemImageNamed:@"antenna.radiowaves.left.and.right"]
                                    identifier:nil
                                       handler:^(UIAction *__unused a) {
-                                        if (weakSelf) wq_present_fix_ipcc(weakSelf);}]];
+                                    if (weakSelf) wq_present_fix_ipcc(weakSelf);}]];
         [menuItems addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"New Symlink") image:[UIImage systemImageNamed:@"link"] identifier:nil
                       handler:^(UIAction *__unused a) { [weakSelf promptNewSymlink]; }]];
         [menuItems addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"New Folder") image:[UIImage systemImageNamed:@"folder.badge.plus"] identifier:nil
