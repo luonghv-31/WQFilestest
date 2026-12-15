@@ -8839,7 +8839,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     [spinner sizeToFit];
     [spinner startAnimating];
     spinner.accessibilityLabel = WQLocalized(@"Checking access…");
-    self.navigationItem.rightBarButtonItems = @[wq_more_bar_button(self), [[UIBarButtonItem alloc] initWithCustomView:spinner]];
+   // self.navigationItem.rightBarButtonItems = @[wq_more_bar_button(self), [[UIBarButtonItem alloc] initWithCustomView:spinner]];
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         NSArray<WQHealthCheck *> *checks = wq_health_run(nil);
         dispatch_async(dispatch_get_main_queue(), ^{ [self healthCheckFinished:checks]; });
