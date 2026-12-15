@@ -62,7 +62,7 @@ NSString *WQIPCCCarrierCodeForInput(NSString *rawInput, WQIPCCCarrierStatus *sta
 + (instancetype)defaultConfig
 {
     WQFixIPCCConfig *cfg = [WQFixIPCCConfig new];
-    cfg.carrierBundleRoot = @"/var/mobile/Library/Carrier Bundles"; //check
+    cfg.carrierBundleRoot = @"/var/mobile/Library/Carrier Bundles";
     cfg.defaultBundleSymlinkTarget = @"/var/mobile/Library/Carrier Bundles/Carrier/Default.bundle";
     cfg.systemCarrierBundlesRoot = @"/System/Library/Carrier Bundles/iPhone";
     NSString *docs = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject
@@ -424,10 +424,13 @@ static NSString *wq_ipcc_find_overlay_plist(NSString *overlayDir, NSString *mccM
 
     [candidates sortUsingSelector:@selector(compare:)];
     for (NSString *name in candidates) {
+        // Use the caller's original path spelling for the symlink target.
+        // canonicalOverlay is only for filesystem access; on iOS /var may
+        // resolve to /private/var, but the symlink should retain /var.
         NSString *fullPath = [canonicalOverlay stringByAppendingPathComponent:name];
         struct stat st;
         if (wq_ipcc_stat_followed(fullPath, &st, NULL) && S_ISREG(st.st_mode)) {
-            return fullPath;
+            return [overlayDir stringByAppendingPathComponent:name];
         }
     }
     if (errorText) {
@@ -739,7 +742,10 @@ WQFixIPCCResult *WQFixIPCCExecute(NSString *sim1Input, NSString *sim2Input, WQFi
     NSString *rootDir = WQCanonicalVarPath(cfg.carrierBundleRoot);
     NSString *bundleLinksDir = [rootDir stringByAppendingPathComponent:@"BundleLinks"];
     NSString *preferencesDir = [rootDir stringByAppendingPathComponent:@"Library/Preferences"];
-    NSString *overlayDir = [rootDir stringByAppendingPathComponent:@"Overlay"];
+    // Keep the logical /var path for symlink destinations. Filesystem helper
+    // functions canonicalize it internally when accessing the directory.
+    NSString *overlayDir = [[cfg.carrierBundleRoot stringByStandardizingPath]
+        stringByAppendingPathComponent:@"Overlay"];
     NSString *carrierDir = [rootDir stringByAppendingPathComponent:@"Carrier"];
     NSString *defaultSrc = [rootDir stringByAppendingPathComponent:@"Default.bundle"];
     NSString *defaultDst = [carrierDir stringByAppendingPathComponent:@"Default.bundle"];
