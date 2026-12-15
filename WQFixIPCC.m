@@ -686,10 +686,19 @@ static BOOL wq_ipcc_verify_symlink(NSString *linkPath, NSString *expectedTarget,
         if (errorText) *errorText = [NSString stringWithFormat:@"Symlink %@ points to %@, expected %@", linkPath, actualTarget, expectedTarget];
         return NO;
     }
-    struct stat targetSt;
-    if (!wq_ipcc_stat_followed(linkPath, &targetSt, &err)) {
-        if (errorText) *errorText = [NSString stringWithFormat:@"Symlink target does not resolve for %@ -> %@: %@", linkPath, expectedTarget, wq_ipcc_errno(err)];
-        return NO;
+    // System paths may be protected or unavailable to this process.
+    // Keep validating the symlink itself and its exact target string, but
+    // skip the target-resolution check for targets inside /System.
+    BOOL targetIsSystemPath =
+        [expectedTarget isEqualToString:@"/System"] ||
+        [expectedTarget hasPrefix:@"/System/"];
+
+    if (!targetIsSystemPath) {
+        struct stat targetSt;
+        if (!wq_ipcc_stat_followed(linkPath, &targetSt, &err)) {
+            if (errorText) *errorText = [NSString stringWithFormat:@"Symlink target does not resolve for %@ -> %@: %@", linkPath, expectedTarget, wq_ipcc_errno(err)];
+            return NO;
+        }
     }
     return YES;
 }
