@@ -797,14 +797,7 @@ WQFixIPCCResult *WQFixIPCCExecute(NSString *sim1Input, NSString *sim2Input, WQFi
     NSString *sim1OverlayTarget = nil;
     if (sim1Code) {
         sim1BundleTarget = [cfg.systemCarrierBundlesRoot stringByAppendingPathComponent:sim1Code];
-        struct stat st;
-        int err = 0;
-        if (!wq_ipcc_stat_followed(sim1BundleTarget, &st, &err)) {
-            result.errorText = [NSString stringWithFormat:@"Carrier bundle not found for SIM 1 (%@): %@ (%@)",
-                                sim1Code, sim1BundleTarget, wq_ipcc_errno(err)];
-            result.summaryText = result.errorText;
-            return result;
-        }
+       
         NSString *overlayErr = nil;
         sim1OverlayTarget = wq_ipcc_find_overlay_plist(overlayDir, sim1Code, &overlayErr);
         if (!sim1OverlayTarget) {
@@ -818,14 +811,8 @@ WQFixIPCCResult *WQFixIPCCExecute(NSString *sim1Input, NSString *sim2Input, WQFi
     NSString *sim2OverlayTarget = nil;
     if (sim2Code) {
         sim2BundleTarget = [cfg.systemCarrierBundlesRoot stringByAppendingPathComponent:sim2Code];
-        struct stat st;
-        int err = 0;
-        if (!wq_ipcc_stat_followed(sim2BundleTarget, &st, &err)) {
-            result.errorText = [NSString stringWithFormat:@"Carrier bundle not found for SIM 2 (%@): %@ (%@)",
-                                sim2Code, sim2BundleTarget, wq_ipcc_errno(err)];
-            result.summaryText = result.errorText;
-            return result;
-        }
+        
+        
         NSString *overlayErr = nil;
         sim2OverlayTarget = wq_ipcc_find_overlay_plist(overlayDir, sim2Code, &overlayErr);
         if (!sim2OverlayTarget) {
