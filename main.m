@@ -8849,7 +8849,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
 - (void)healthCheckFinished:(NSArray<WQHealthCheck *> *)checks
 {
     _checkingAccess = NO;
-//    self.navigationItem.rightBarButtonItems = @[wq_more_bar_button(self)];  
+////    self.navigationItem.rightBarButtonItems = @[wq_more_bar_button(self)];  
     [self rebuildLocations];   // App Bundles depends on the result
     [self.tableView reloadData];
     WQHealthState worst = wq_health_worst(checks);
