@@ -62,8 +62,8 @@ NSString *WQIPCCCarrierCodeForInput(NSString *rawInput, WQIPCCCarrierStatus *sta
 + (instancetype)defaultConfig
 {
     WQFixIPCCConfig *cfg = [WQFixIPCCConfig new];
-    cfg.carrierBundleRoot = @"/var/mobile/Library/Carrier Bundle";
-    cfg.defaultBundleSymlinkTarget = @"/private/var/mobile/Library/Carrier Bundle/Carrier/Default.bundle";
+    cfg.carrierBundleRoot = @"/var/mobile/Library/Carrier Bundles";
+    cfg.defaultBundleSymlinkTarget = @"/private/var/mobile/Library/Carrier Bundles/Carrier/Default.bundle";
     cfg.systemCarrierBundlesRoot = @"/System/Library/Carrier Bundles/iPhone";
     NSString *docs = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject
         ?: [NSHomeDirectory() stringByAppendingPathComponent:@"Documents"];
