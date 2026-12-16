@@ -1,18 +1,18 @@
 {
-  "name": "Worse Query Files",
-  "identifier": "cz.kolbi.wqfiles.source",
+  "name": "FixIPCC",
+  "identifier": "com.lhzza.fixipcc.source",
   "subtitle": "File manager for iOS 15 to 27",
   "description": "AltStore / SideStore source for WQ Files by kolbicz.",
   "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
   "website": "https://github.com/kolbicz/WQFiles",
   "tintColor": "#1E8FC7",
   "featuredApps": [
-    "cz.kolbi.wqfiles"
+    "com.lhzza.fixipcc"
   ],
   "apps": [
     {
-      "name": "WQ Files",
-      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "name": "FixIPCC",
+      "bundleIdentifier": "com.lhzza.fixipcc",
       "developerName": "kolbicz",
       "subtitle": "File manager for iOS 15 to 27 (worse_query, hotd0g)",
       "localizedDescription": "File browser, app data manager and cache cleaner for iOS 15 to 27, built on the worse_query and hotd0g sandbox escapes. No jailbreak and no kernel exploit.\n\n• Browse every app's data container, app groups, extension and daemon containers\n• Plist editor and hex viewer/editor; edits are backed up first\n• Select, move across apps, compress and extract ZIPs; import files and whole folders\n• Syntax highlighting, SQLite viewer and media player\n• Back up, restore and clear app data; AirDrop backups as ZIP\n• Cache cleaner\n• Shortcuts actions for files, cache cleaning and app backups (iOS 16+)\n\niOS 26 and 27 up to 27.3 beta 1 use worse_query, which needs a signer that keeps the App Group entitlement (AltStore, SideStore, Impactor, or Sideloadly with a paid developer account). iOS 15 to 18, iOS 27.3 beta 2 and later, and signatures without an App Group use hotd0g, which needs no special entitlement (a FileProvider carrier on iOS 18 and 27). Shortcuts actions need iOS 16.",

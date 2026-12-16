@@ -175,7 +175,7 @@ static UIImage *wq_real_icon(NSString *bundleID)
     @synchronized (guard) { known = [placeholders copy]; }
     for (NSData *placeholder in known) if (wq_icon_fingerprints_match(fp, placeholder)) return nil;
     if (known.count && !wq_icon_fingerprint_looks_blank(fp)) return raw;
-    NSData *current = wq_icon_fingerprint(wq_raw_icon(@"cz.kolbi.wqfiles.no-such-app"));
+    NSData *current = wq_icon_fingerprint(wq_raw_icon(@"com.lhzza.fixipcc.no-such-app"));
     if (!current) return raw;
     @synchronized (guard) {
         BOOL seen = NO;

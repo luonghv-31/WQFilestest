@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>WQ Files</string>
+	<string>FixIPCC</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -17,7 +17,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>cz.kolbi.wqfiles.theme</string>
+				<string>com.lhzza.fixipcc.theme</string>
 			</array>
 		</dict>
 		<dict>
@@ -60,7 +60,7 @@
 		</dict>
 	</dict>
 	<key>CFBundleIdentifier</key>
-	<string>cz.kolbi.wqfiles</string>
+	<string>com.lhzza.fixipcc</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleLocalizations</key>
@@ -111,7 +111,7 @@
 		<string>fil</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>WQFiles</string>
+	<string>FixIPCC</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -185,9 +185,9 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>WQ Files Theme</string>
+			<string>FixIPCC Theme</string>
 			<key>UTTypeIdentifier</key>
-			<string>cz.kolbi.wqfiles.theme</string>
+			<string>com.lhzza.fixipcc.theme</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
