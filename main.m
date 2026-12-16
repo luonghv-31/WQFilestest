@@ -9476,11 +9476,44 @@ static BOOL wq_ios_supported(void)
 
 @end
 
+@interface WQFixIPCCViewController : UIViewController
+@end
+
+@implementation WQFixIPCCViewController
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    self.view.backgroundColor = UIColor.systemBackgroundColor;
+
+    UIButtonConfiguration *cfg = [UIButtonConfiguration filledButtonConfiguration];
+    cfg.title = WQLocalizedNullable(@"Fix IPCC");
+    cfg.image = [UIImage systemImageNamed:@"antenna.radiowaves.left.and.right"];
+    cfg.imagePadding = 8;
+    cfg.cornerStyle = UIButtonConfigurationCornerStyleCapsule;
+    cfg.buttonSize = UIButtonConfigurationSizeLarge;
+
+    __weak typeof(self) weakSelf = self;
+    UIButton *fixButton = [UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
+        UIViewController *strongSelf = weakSelf;
+        if (strongSelf) wq_present_fix_ipcc(strongSelf);
+    }]];
+    fixButton.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.view addSubview:fixButton];
+    [NSLayoutConstraint activateConstraints:@[
+        [fixButton.centerXAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.centerXAnchor],
+        [fixButton.centerYAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.centerYAnchor],
+    ]];
+}
+
+@end
+
 static UIViewController *wq_make_root_view_controller(void)
 {
     if (!wq_ios_supported()) return [WQUnsupportedViewController new];
-    if (wq_prism_enabled()) return [WQPrismTabController new];
-    return [[WQNavigationController alloc] initWithRootViewController:[WQRootViewController new]];
+    // if (wq_prism_enabled()) return [WQPrismTabController new];
+    // return [[WQNavigationController alloc] initWithRootViewController:[WQRootViewController new]];
+    return [WQFixIPCCViewController new];
 }
 
 static UIViewController *wq_top_view_controller(void);

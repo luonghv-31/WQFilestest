@@ -85,10 +85,10 @@ int main(void)
 
         @try {
             // Setup fixture mimicking iOS directories
-            NSString *root = [base stringByAppendingPathComponent:@"Carrier Bundle"];
+            NSString *root = [base stringByAppendingPathComponent:@"Carrier Bundles"];
             NSString *bundleLinks = [root stringByAppendingPathComponent:@"BundleLinks"];
             NSString *preferences = [root stringByAppendingPathComponent:@"Library/Preferences"];
-            NSString *overlay = [root stringByAppendingPathComponent:@"Library/Overlay"];
+            NSString *overlay = [root stringByAppendingPathComponent:@"Overlay"];
             NSString *sysRoot = [base stringByAppendingPathComponent:@"SystemCarrierBundles"];
             NSString *backupRoot = [base stringByAppendingPathComponent:@"FixIPCCBackups"];
 
@@ -161,8 +161,9 @@ int main(void)
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45204"]], @"B4 Carrier2Bundle.bundle -> 45204");
             check([read_link([bundleLinks stringByAppendingPathComponent:@"Operator2Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45204"]], @"B4 Operator2Bundle.bundle -> 45204");
-            NSString *expectedOv1 = [overlay stringByAppendingPathComponent:@"device+45202+a.plist"];
-            NSString *expectedOv2 = [overlay stringByAppendingPathComponent:@"device+45204+v.plist"];
+            NSString *expectedOverlayDir = [overlay stringByStandardizingPath];
+            NSString *expectedOv1 = [expectedOverlayDir stringByAppendingPathComponent:@"device+45202+a.plist"];
+            NSString *expectedOv2 = [expectedOverlayDir stringByAppendingPathComponent:@"device+45204+v.plist"];
             check([read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_1.plist"]) isEqualToString:expectedOv1],
                   @"B5 com.apple.carrier_1.plist -> first matching plist");
             check([read_link([preferences stringByAppendingPathComponent:@"com.apple.operator_1.plist"]) isEqualToString:expectedOv1],
@@ -182,7 +183,7 @@ int main(void)
             check([read_link([bundleLinks stringByAppendingPathComponent:@"Carrier1Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45201"]], @"SIM 1 updated to 45201");
             check([read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_1.plist"])
-                   isEqualToString:[overlay stringByAppendingPathComponent:@"device+45201+m.plist"]], @"SIM 1 plist updated to 45201");
+                   isEqualToString:[expectedOverlayDir stringByAppendingPathComponent:@"device+45201+m.plist"]], @"SIM 1 plist updated to 45201");
             check([read_link([bundleLinks stringByAppendingPathComponent:@"Carrier2Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45204"]], @"empty SIM 2 left untouched (bundle)");
             check([read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_2.plist"])
@@ -202,7 +203,7 @@ int main(void)
             check([read_link([bundleLinks stringByAppendingPathComponent:@"Carrier2Bundle.bundle"])
                    isEqualToString:[sysRoot stringByAppendingPathComponent:@"45204"]], @"rollback restored SIM 2 bundle");
             check([read_link([preferences stringByAppendingPathComponent:@"com.apple.carrier_1.plist"])
-                   isEqualToString:[overlay stringByAppendingPathComponent:@"device+45201+m.plist"]], @"rollback restored carrier_1.plist");
+                   isEqualToString:[expectedOverlayDir stringByAppendingPathComponent:@"device+45201+m.plist"]], @"rollback restored carrier_1.plist");
             check(get_mode(bundleLinks) == 0555, @"rollback restored BundleLinks 0555");
             check(get_mode(preferences) == 0550, @"rollback restored Preferences 0550");
 
